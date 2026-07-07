@@ -57,6 +57,28 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(spy);
   setTimeout(spy, 400);
 
+  /* ---------- hero scroll: parallax photo + rising/fading copy ---------- */
+  var hero = document.querySelector('.hero');
+  var heroMedia = document.querySelector('.hero__media');
+  var heroCopy = document.querySelector('.hero__copy');
+  if (hero && heroMedia && heroCopy && !reduce) {
+    var hTicking = false;
+    function heroFx() {
+      var h = hero.offsetHeight || 1;
+      var p = Math.min(Math.max(window.scrollY / h, 0), 1);
+      // photo lags behind the scroll (drifts down slower) — parallax depth
+      heroMedia.style.transform = 'translate3d(0,' + (p * 9).toFixed(2) + '%,0)';
+      // copy lifts and fades as the hero leaves
+      heroCopy.style.transform = 'translate3d(0,' + (p * -48).toFixed(1) + 'px,0)';
+      heroCopy.style.opacity = (1 - p * 0.92).toFixed(3);
+      hTicking = false;
+    }
+    function onScrollHero() { if (!hTicking) { hTicking = true; requestAnimationFrame(heroFx); } }
+    heroFx();
+    window.addEventListener('scroll', onScrollHero, { passive: true });
+    window.addEventListener('resize', onScrollHero);
+  }
+
   /* ---------- reveals: visible-by-default enhancement + failsafe ---------- */
   var revs = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   // index siblings for stagger
