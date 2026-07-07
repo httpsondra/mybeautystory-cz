@@ -1,0 +1,8 @@
+.gitignore
+.DS_Store
+**/.DS_Store
+.impeccable/
+.playwright-mcp/
+node_modules/
+*.log
+README.md
